@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>☈ بيك</title>
+<style>
+:root{--gold:#ff2020;--line:rgba(255,255,255,.12);--muted:#9a9aa2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;padding:24px;background:#000;color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow:hidden}
+.brand{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols","Apple Symbols","DejaVu Sans",sans-serif;color:var(--gold);line-height:1;text-shadow:0 0 22px rgba(255,32,32,.65)}
+.brand.sm{font-size:2.2rem;margin-bottom:10px}
+.bg{position:fixed;inset:0;overflow:hidden;z-index:0}
+.bg i{position:absolute;left:-40vmax;width:180vmax;border-radius:50%;filter:blur(5px)}
+.bg i:nth-child(1){top:8%;height:26vmax;transform:rotate(-22deg);background:linear-gradient(90deg,transparent 15%,#3b0808 38%,#b91c1c 55%,#ff5555 62%,transparent 82%);opacity:.6}
+.bg i:nth-child(2){top:42%;height:18vmax;transform:rotate(-26deg);background:linear-gradient(90deg,transparent 30%,#2a0606 50%,#e02020 65%,transparent 90%);opacity:.5}
+.bg i:nth-child(3){top:70%;height:14vmax;transform:rotate(-20deg);background:linear-gradient(90deg,transparent 10%,#1d0808 40%,#772020 60%,transparent 85%);opacity:.5}
+.card{--cut:38px;position:relative;z-index:1;width:100%;max-width:440px;padding:1px;background:rgba(255,255,255,.22);clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.card[hidden]{display:none}
+.card-in{padding:40px 32px 30px;background:rgba(12,12,14,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+h1{font-size:1.9rem;font-weight:700;letter-spacing:-.02em}
+h1 span{color:var(--gold)}
+.sub{margin:6px 0 26px;color:var(--muted);font-size:.85rem}
+label{display:block;margin:16px 0 8px;font-size:.8rem;color:#c9c9cf}
+.field{position:relative}
+.field>svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:17px;height:17px;stroke:var(--muted);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+input[type=email],input[type=password]{width:100%;height:48px;padding:0 44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-size:.9rem;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#5f5f66}
+input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,32,32,.15)}
+input.bad{border-color:#ff5b5b;box-shadow:0 0 0 3px rgba(255,91,91,.15)}
+.eye{position:absolute;right:6px;top:50%;translate:0 -50%;width:36px;height:36px;display:grid;place-items:center;background:none;border:0;border-radius:8px;cursor:pointer;color:var(--muted)}
+.eye svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.eye .off{display:none}.eye.on .off{display:block}.eye.on .show{display:none}
+.eye:hover{color:#fff}
+.eye:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:flex;justify-content:space-between;align-items:center;margin:16px 0 22px;font-size:.8rem}
+.check{display:flex;align-items:center;gap:8px;margin:0;color:var(--muted);cursor:pointer}
+.check input{appearance:none;width:17px;height:17px;border-radius:4px;border:1px solid var(--line);background:rgba(255,255,255,.04);display:grid;place-items:center;cursor:pointer}
+.check input:checked{background:var(--gold);border-color:var(--gold)}
+.check input:checked::after{content:"";width:9px;height:5px;border:2px solid #000;border-top:0;border-right:0;rotate:-45deg;translate:0 -1px}
+a{color:var(--muted);text-decoration:none;transition:color .2s}
+a:hover{color:#fff}
+.err{margin:-8px 0 14px;color:#ff7b7b;font-size:.82rem}
+.btn{width:100%;height:50px;border:0;border-radius:10px;background:var(--gold);color:#fff;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 28px rgba(255,32,32,.25);transition:transform .15s,box-shadow .2s}
+.btn:hover{box-shadow:0 10px 34px rgba(255,32,32,.38)}
+.btn:active{transform:scale(.985)}
+.btn svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.signup{margin-top:24px;text-align:center;font-size:.82rem;color:var(--muted)}
+.signup a{color:var(--gold);font-weight:600}
+.loader{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:rgba(0,0,0,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.loader.show{display:flex}
+.loader p{font-size:1.35rem;font-weight:600;direction:rtl}
+.bar{position:relative;direction:ltr;width:min(320px,80vw);height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.fill{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:inherit;overflow:hidden;background:linear-gradient(90deg,#8f0808,var(--gold));box-shadow:0 0 14px rgba(255,32,32,.7)}
+.fill::after{content:"";position:absolute;top:0;bottom:0;left:-70px;width:70px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);animation:shine 1.1s linear infinite}
+.loader.show .fill{animation:fill 5s linear forwards}
+.pct{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+@keyframes fill{to{width:100%}}
+@keyframes shine{to{left:100%}}
+.app{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.app[hidden]{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 6px}
+.top .brand{font-size:2rem}
+.back{padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--muted);font:inherit;font-size:.82rem;cursor:pointer}
+.back:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+.gap{width:80px;text-align:left;font-size:.72rem;font-weight:700;color:var(--gold)}
+.content{flex:1;overflow:auto;padding:24px 20px 130px;display:flex;justify-content:center}
+.panel{width:100%;max-width:560px;margin:auto 0;text-align:start;animation:in .35s ease}
+.panel[hidden]{display:none}
+.panel>h2{font-size:1.5rem;font-weight:700;margin-bottom:14px;text-align:center}
+.body p{color:#c9c9cf;font-size:.95rem;line-height:1.9;margin-bottom:12px;white-space:pre-wrap}
+.body h3{font-size:1.12rem;color:var(--gold);margin:22px 0 8px}
+.body ul{padding-inline-start:22px;margin-bottom:12px;color:#c9c9cf;font-size:.95rem;line-height:1.9}
+.body p.quote{color:var(--gold);font-weight:700;text-align:center;margin-top:18px}
+#p6{text-align:center}
+@keyframes in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+.mix{display:inline-block;margin-top:18px;color:#fff;font-weight:700;font-size:1.05rem;padding-bottom:4px;background:linear-gradient(90deg,#ff2020,#ff5555) left bottom/100% 3px no-repeat}
+.mix:hover{color:#fff;filter:brightness(1.2)}
+.box{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.05);padding:16px;margin-bottom:14px}
+.box h3{font-size:1rem;color:var(--gold);margin:0 0 10px}
+.f{display:block;width:100%;padding:10px 12px;margin:0 0 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:.9rem}
+.f:focus{outline:none;border-color:var(--gold)}
+select.f option{background:#111}
+textarea.f{min-height:260px;resize:vertical;line-height:1.8}
+textarea.f.s{min-height:70px}
+.hint{color:var(--muted);font-size:.78rem;line-height:1.7;margin-bottom:10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.obtn{padding:9px 16px;border:1px solid rgba(255,32,32,.45);border-radius:10px;background:rgba(255,32,32,.08);color:var(--gold);font:inherit;font-size:.82rem;cursor:pointer}
+.obtn:hover{background:rgba(255,32,32,.18)}
+.obtn.red{border-color:rgba(255,91,91,.5);color:#ff7b7b;background:rgba(255,91,91,.08);padding:5px 12px}
+.status{margin-bottom:10px;font-size:.9rem}
+.chs{display:grid;gap:10px;margin-top:18px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.05)}
+.ch b{display:block;color:#fff;font-size:1rem}
+.ch span{display:block;color:var(--muted);font-size:.82rem;margin-top:3px}
+.ch a.go{color:#fff;background:var(--gold);padding:7px 14px;border-radius:9px;font-weight:700;font-size:.82rem;white-space:nowrap}
+.chat{display:flex;flex-direction:column;gap:10px}
+.msgs{height:min(50vh,420px);overflow:auto;display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
+.m{max-width:85%;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.08);font-size:.9rem;line-height:1.6;word-break:break-word;align-self:flex-start}
+.m.me{align-self:flex-end;background:rgba(255,32,32,.16);border:1px solid rgba(255,32,32,.3)}
+.m small{display:block;color:var(--gold);font-size:.72rem;font-weight:700;margin-bottom:2px}
+.m button{background:none;border:0;color:#ff7b7b;font-size:.7rem;cursor:pointer;margin-inline-start:8px}
+.sendrow{display:flex;gap:8px}
+.sendrow .f{margin:0}
+.note{color:var(--muted);font-size:.8rem;text-align:center;line-height:1.7}
+.maint{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:rgba(0,0,0,.95)}
+.maint[hidden]{display:none}
+.maint .brand{font-size:3.4rem;margin-bottom:8px}
+.maint h2{font-size:1.5rem}
+.maint p{color:var(--muted);line-height:1.8}
+.nav{position:fixed;z-index:10;left:50%;translate:-50% 0;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:calc(100% - 20px);max-width:720px;padding:6px;display:grid;grid-template-columns:repeat(7,1fr);direction:rtl;border-radius:22px;border:1px solid var(--line);background:rgba(20,20,22,.55);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.ind{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:0;pointer-events:none;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,rgba(255,32,32,.22),rgba(255,255,255,.07));box-shadow:0 0 22px rgba(255,32,32,.22);transition:transform .45s cubic-bezier(.4,.1,.2,1),width .45s cubic-bezier(.4,.1,.2,1)}
+.ind::before{content:"";position:absolute;left:16%;right:16%;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:0 0 14px 2px rgba(255,32,32,.7)}
+.ind.instant{transition:none}
+.tab{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 1px;border:0;border-radius:16px;background:none;color:var(--muted);font:inherit;font-size:.6rem;font-weight:600;line-height:1.35;text-align:center;cursor:pointer;transition:color .3s}
+.tab[hidden]{display:none}
+.tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.tab.on{color:#fff}
+.tab.on svg{stroke:var(--gold)}
+@media (max-width:420px){.card-in{padding:36px 22px 26px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fill::after{display:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<main class="card" id="card">
+  <div class="card-in">
+    <div class="brand sm" aria-hidden="true">☈</div>
+    <h1>Welcome <span>بيك</span></h1>
+    <p class="sub">Enter your credentials to access your secure account</p>
+    <form id="login" novalidate>
+      <label for="email">Email Address</label>
+      <div class="field">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <input id="email" type="email" placeholder="name@domain.com" autocomplete="email" required>
+      </div>
+      <label for="password">Password</label>
+      <div class="field">
+        <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <input id="password" type="password" placeholder="••••••••••••" autocomplete="current-password" required>
+        <button type="button" class="eye" id="eye" aria-label="Show password">
+          <svg class="show" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1.1"/></svg>
+        </button>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" checked> Remember me</label>
+        <a href="#">Forgot password?</a>
+      </div>
+      <p class="err" id="err" dir="auto" role="alert" hidden></p>
+      <button class="btn" type="submit">Sign In <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <p class="signup">Don’t have an account? <a href="#">Sign Up</a></p>
+  </div>
+</main>
+
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <p>جاري التحميل</p>
+  <div class="bar"><div class="fill"></div></div>
+  <span class="pct" id="pct">0%</span>
+</div>
+
+<div class="maint" id="maint" dir="rtl" hidden>
+  <div class="brand" aria-hidden="true">☈</div>
+  <h2>جاري الصيانة البرمجية</h2>
+  <p>توجه إلى الديسكورد لمعرفة تفاصيل أكثر</p>
+  <a class="mix" href="https://discord.gg/9QzqVMn2k" target="_blank" rel="noopener noreferrer">اضغط هنا</a>
+  <button class="back" id="maintBack" type="button">رجوع</button>
+</div>
+
+<div class="app" id="app" dir="rtl" hidden>
+  <header class="top">
+    <button class="back" id="back" type="button">رجوع</button>
+    <div class="brand" aria-label="بيك">بيك</div>
+    <span class="gap" id="badge"></span>
+  </header>
+  <main class="content">
+    <section class="panel" id="p0" role="tabpanel"><h2></h2><div class="body"></div></section>
+    <section class="panel" id="p1" role="tabpanel" hidden><h2></h2><div class="body"></div><div class="chs" id="chList"></div></section>
+    <section class="panel" id="p2" role="tabpanel" hidden><h2></h2><div class="body"></div></section>
+    <section class="panel" id="p3" role="tabpanel" hidden><h2></h2><div class="body"></div></section>
+    <section class="panel" id="p4" role="tabpanel" hidden><h2></h2><div class="body"></div></section>
+
+    <section class="panel" id="p5" role="tabpanel" hidden>
+      <h2>الدردشة العامة</h2>
+      <div class="chat">
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <p class="note" id="chatNote" hidden></p>
+        <input class="f" id="nick" type="text" maxlength="20" placeholder="اسمك المستعار" aria-label="اسمك">
+        <div class="sendrow">
+          <input class="f" id="msgIn" type="text" maxlength="300" placeholder="اكتب رسالتك..." aria-label="الرسالة">
+          <button class="obtn" id="sendBtn" type="button">إرسال</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="p6" role="tabpanel" hidden>
+      <h2>دعمنا عبر الديسكورد</h2>
+      <a class="mix" href="https://discord.gg/9QzqVMn2k" target="_blank" rel="noopener noreferrer">اضغط هنا</a>
+    </section>
+
+    <section class="panel" id="p7" role="tabpanel" hidden>
+      <h2>غرفة المالك</h2>
+      <div class="box">
+        <h3>الصيانة</h3>
+        <div class="status" id="maintStatus"></div>
+        <div class="acts"><button class="obtn" id="maintBtn" type="button">تشغيل / إيقاف الصيانة</button></div>
+      </div>
+      <div class="box">
+        <h3>إضافة قناة (يشوفها الكل)</h3>
+        <input class="f" id="chName" type="text" placeholder="اسم القناة" aria-label="اسم القناة">
+        <input class="f" id="chUrl" type="text" dir="ltr" placeholder="https://..." aria-label="رابط القناة">
+        <input class="f" id="chDesc" type="text" placeholder="وصف قصير (اختياري)" aria-label="الوصف">
+        <div class="acts"><button class="obtn" id="chAdd" type="button">إضافة القناة</button></div>
+      </div>
+      <div class="box">
+        <h3>تعديل الأقسام (يشوفه الكل)</h3>
+        <select class="f" id="secSel" aria-label="القسم"></select>
+        <input class="f" id="secTitle" type="text" placeholder="عنوان القسم" aria-label="العنوان">
+        <textarea class="f" id="secBody" placeholder="اكتب محتوى القسم هنا" aria-label="المحتوى"></textarea>
+        <p class="hint">عنوان فرعي: ابدأ السطر بـ ‎##‎ ومسافة. نقطة: ‎-‎ ومسافة. سطر ذهبي: ‎&gt;‎ ومسافة. الفقرات تنفصل بسطر فاضي.</p>
+        <div class="acts">
+          <button class="obtn" id="saveBtn" type="button">حفظ</button>
+          <button class="obtn" id="resetBtn" type="button">استرجاع النص الأصلي</button>
+        </div>
+      </div>
+      <p class="note" id="ownerNote"></p>
+    </section>
+  </main>
+
+  <nav class="nav" id="nav" role="tablist" aria-label="الخيارات">
+    <span class="ind instant" id="ind" aria-hidden="true"></span>
+    <button class="tab on" role="tab" aria-selected="true" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>من نحن</button>
+    <button class="tab" role="tab" aria-selected="false" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>قنوات بيك</button>
+    <button class="tab" role="tab" aria-selected="false" type="button"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>تحليل بثوث الشباب</button>
+    <button class="tab" role="tab" aria-selected="false" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/></svg>مشاهدة البث عبر K</button>
+    <button class="tab" role="tab" aria-selected="false" type="button"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></svg>أخبار الموقع</button>
+    <button class="tab" role="tab" aria-selected="false" type="button"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg>الدردشة</button>
+    <button class="tab" role="tab" aria-selected="false" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="3"/><path d="M8 20l4-3 4 3"/></svg>الديسكورد</button>
+    <button class="tab" role="tab" aria-selected="false" type="button" hidden><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>غرفة المالك</button>
+  </nav>
+</div><script>
+const DURATION = 5000;
+const OWNER_EMAIL = 'hmwwzhmzt9@gmail.com';
+const OWNER_TAB = 7;
+
+const DEFAULTS = {
+  p0: { t: 'من نحن | بيك', b: `أهلاً بكم في عالم بيك
+
+نحن في بيك لا نعتبر أنفسنا مجرد موقع عادي، بل نسعى إلى بناء كيان مميز يحمل اسماً له قيمة، وهوية لها طابع خاص، ومجتمع يجمع بين الإبداع والتميز والاحترام.
+
+انطلقت فكرة بيك من شغفنا بصناعة تجربة مختلفة، تجربة يكون فيها لكل شخص مكانه، ولكل فكرة قيمتها، ولكل إنجاز تقديره. نطمح دائماً إلى تقديم الأفضل، ونسعى إلى تطوير خدماتنا وأعمالنا لنكون عند حسن ظن كل من يضع ثقته بنا.
+
+## قصتنا
+
+بدأت قصتنا بطموح كبير ورغبة حقيقية في تقديم شيء مختلف عن المعتاد. لم يكن هدفنا مجرد إنشاء اسم أو موقع، بل بناء هوية متكاملة تعكس طموحنا وشغفنا ورؤيتنا للمستقبل.
+
+نؤمن أن النجاح لا يأتي من فراغ، بل يُبنى بالعمل المستمر، والتطوير، والاهتمام بالتفاصيل، والاستماع إلى آراء الزوار والمجتمع. ولهذا نحرص على أن تكون بيك دائماً في تطور نحو الأفضل.
+
+## رؤيتنا
+
+أن نصبح اسماً بارزاً ومميزاً، وأن نصنع تجربة استثنائية تترك انطباعاً إيجابياً لدى الجميع، وأن تكون بيك رمزاً للجودة والثقة والاحترافية.
+
+## رسالتنا
+
+تقديم تجربة متكاملة تجمع بين الجودة والإبداع والتميز، والعمل بكل شغف لتلبية التطلعات وتقديم ما يستحقه زوارنا، مع المحافظة على هويتنا وقيمنا التي نعتز بها.
+
+## أهدافنا
+
+- بناء اسم قوي يمتلك هوية خاصة ومميزة.
+- تقديم تجربة سهلة وممتعة لجميع الزوار.
+- التطوير المستمر ومواكبة كل ما هو جديد.
+- الاهتمام بالجودة والتفاصيل الصغيرة قبل الكبيرة.
+- كسب ثقة المجتمع والمحافظة عليها.
+- خلق بيئة إيجابية يسودها الاحترام والتعاون.
+- الوصول إلى مستويات أعلى من النجاح والتميز.
+
+## قيمنا ومبادئنا
+
+الاحترام: نؤمن أن الاحترام هو أساس كل علاقة ناجحة.
+
+الجودة: لا نرضى بالعادي، بل نسعى دائماً إلى تقديم الأفضل.
+
+الإبداع: نحب الأفكار الجديدة ونسعى إلى تحويل الطموحات إلى واقع.
+
+الثقة: نعتبر ثقة زوارنا مسؤولية كبيرة نحرص على المحافظة عليها.
+
+التطوير: نؤمن أن التميز رحلة مستمرة لا تتوقف عند حد معين.
+
+## طموحنا للمستقبل
+
+طموحنا في بيك لا يتوقف عند ما وصلنا إليه اليوم، بل نتطلع دائماً إلى آفاق أكبر وفرص جديدة وإنجازات نفخر بها. نعمل لنترك بصمة مميزة، ونبني مستقبلاً يعكس حجم طموحنا وشغفنا.
+
+نعلم أن الطريق نحو النجاح يحتاج إلى الصبر والعمل والإصرار، ولهذا نواصل رحلتنا بكل ثقة، واضعين التميز هدفاً والاحترام مبدأً أساسياً في كل خطوة.
+
+## كلمة أخيرة
+
+إلى كل من زار بيك، شكراً لكونكم جزءاً من رحلتنا. وجودكم وثقتكم يمثلان دافعاً للاستمرار والتطور وتقديم الأفضل دائماً.
+
+نحن هنا لنصنع الفرق، ونبني هوية تستحق أن تُذكر، ونثبت أن التميز ليس مجرد شعار، بل أسلوب عمل ومبدأ نلتزم به.
+
+> بيك — أكثر من مجرد اسم، إنها هوية، طموح، ومستقبل.` },
+  p1: { t: 'قنوات بيك', b: '' },
+  p2: { t: 'تحليل بثوث الشباب', b: 'المحتوى قريباً' },
+  p3: { t: 'مشاهدة البث عبر K', b: 'المحتوى قريباً' },
+  p4: { t: 'أخبار الموقع', b: 'المحتوى قريباً' }
+};
+
+const $ = (id) => document.getElementById(id);
+const form = $('login'), card = $('card'), email = $('email'), pw = $('password'), eye = $('eye'), err = $('err');
+const loader = $('loader'), pct = $('pct'), app = $('app'), ind = $('ind'), maint = $('maint'), nav = $('nav');
+const tabs = [...document.querySelectorAll('.tab')];
+const panels = [...document.querySelectorAll('.panel')];
+const IDS = Object.keys(DEFAULTS);
+let current = 0;
+
+/* الحالة المشتركة (من قاعدة البيانات، يشوفها الكل) */
+let db = null, myId = null, isOwner = false, verified = false;
+let shared = {}, settings = {}, channels = [], messages = [];
+const getSec = (id) => shared[id] || DEFAULTS[id];
+
+function parse(text) {
+  const out = []; let ul = null;
+  text.split('\n').forEach((raw) => {
+    const l = raw.trim();
+    if (!l) { ul = null; return; }
+    if (l.startsWith('- ')) {
+      if (!ul) { ul = document.createElement('ul'); out.push(ul); }
+      const li = document.createElement('li'); li.textContent = l.slice(2); ul.appendChild(li); return;
+    }
+    ul = null;
+    let el;
+    if (l.startsWith('## ')) { el = document.createElement('h3'); el.textContent = l.slice(3); }
+    else if (l.startsWith('> ')) { el = document.createElement('p'); el.className = 'quote'; el.textContent = l.slice(2); }
+    else { el = document.createElement('p'); el.textContent = l; }
+    out.push(el);
+  });
+  return out;
+}
+
+function render() {
+  IDS.forEach((id) => {
+    const s = getSec(id), p = $(id);
+    p.querySelector('h2').textContent = s.t;
+    p.querySelector('.body').replaceChildren(...parse(s.b || ''));
+  });
+}
+
+const safeUrl = (u) => /^https?:\/\//i.test(u || '') ? u : '';
+
+function renderChannels() {
+  const list = $('chList');
+  if (!channels.length) {
+    const p = document.createElement('p');
+    p.className = 'note'; p.textContent = 'ما فيه قنوات حالياً، تابعنا قريباً';
+    list.replaceChildren(p); return;
+  }
+  list.replaceChildren(...channels.map((c) => {
+    const row = document.createElement('div'); row.className = 'ch';
+    const info = document.createElement('div');
+    const b = document.createElement('b'); b.textContent = c.name || '';
+    info.appendChild(b);
+    if (c.desc) { const s = document.createElement('span'); s.textContent = c.desc; info.appendChild(s); }
+    row.appendChild(info);
+    const acts = document.createElement('div'); acts.className = 'acts';
+    const u = safeUrl(c.url);
+    if (u) { const a = document.createElement('a'); a.className = 'go'; a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'فتح'; acts.appendChild(a); }
+    if (isOwner) {
+      const d = document.createElement('button'); d.type = 'button'; d.className = 'obtn red'; d.textContent = 'حذف';
+      d.addEventListener('click', () => guard(() => db.doc('channels/' + c.id).delete()));
+      acts.appendChild(d);
+    }
+    row.appendChild(acts);
+    return row;
+  }));
+}
+
+function renderChat() {
+  const box = $('msgs');
+  const stick = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+  box.replaceChildren(...messages.map((m) => {
+    const d = document.createElement('div');
+    d.className = 'm' + (m.uid && m.uid === myId ? ' me' : '');
+    const n = document.createElement('small'); n.textContent = m.name || 'زائر';
+    if (isOwner) {
+      const x = document.createElement('button'); x.type = 'button'; x.textContent = 'حذف';
+      x.addEventListener('click', () => guard(() => db.doc('chat/' + m.id).delete()));
+      n.appendChild(x);
+    }
+    const t = document.createElement('div'); t.textContent = m.text || '';
+    d.append(n, t);
+    return d;
+  }));
+  if (stick) box.scrollTop = box.scrollHeight;
+}
+
+async function guard(fn, note) {
+  try { await fn(); return true; }
+  catch (e) {
+    const n = note || $('ownerNote');
+    n.textContent = 'ما قدرت أنفذ العملية: عندك صلاحية الكتابة؟ (' + ((e && e.code) || 'error') + ')';
+    n.hidden = false; return false;
+  }
+}
+
+/* ===== الاتصال بقاعدة البيانات ومعرفة المالك ===== */
+function refreshOwner() { if (!app.hidden) setOwnerMode(isOwner); renderChannels(); renderChat(); }
+
+(async () => {
+  let user = null;
+  try { if (window.claude && claude.use) { user = await claude.use('user'); db = await claude.use('db'); } } catch {}
+  try {
+    if (user) {
+      const me = await user.me();
+      myId = me.id;
+      isOwner = (await user.isOwner()) || (me.email || '').toLowerCase() === OWNER_EMAIL;
+      verified = isOwner;
+    }
+  } catch {}
+  if (!db) {
+    const n = $('chatNote');
+    n.textContent = 'الدردشة تحتاج تسجيل دخول بحساب Claude للمشاركة.'; n.hidden = false;
+    refreshOwner(); return;
+  }
+  const fail = () => {};
+  db.doc('site/content').onSnapshot((s) => { shared = s.exists ? s.data() : {}; render(); }, fail);
+  db.doc('site/settings').onSnapshot((s) => { settings = s.exists ? s.data() : {}; updateMaint(); }, fail);
+  db.collection('channels').orderBy('ts', 'asc').onSnapshot((s) => { channels = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderChannels(); }, fail);
+  db.collection('chat').orderBy('ts', 'desc').limit(100).onSnapshot((s) => { messages = s.docs.map((d) => ({ id: d.id, ...d.data() })).reverse(); renderChat(); }, fail);
+  refreshOwner();
+})();
+
+eye.addEventListener('click', () => {
+  const show = pw.type === 'password';
+  pw.type = show ? 'text' : 'password';
+  eye.classList.toggle('on', show);
+  eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+});
+
+function moveIndicator(instant) {
+  const t = tabs[current];
+  if (instant) ind.classList.add('instant');
+  ind.style.width = t.offsetWidth + 'px';
+  ind.style.transform = 'translateX(' + t.offsetLeft + 'px)';
+  if (instant) { void ind.offsetWidth; ind.classList.remove('instant'); }
+}
+function select(i) {
+  current = i;
+  tabs.forEach((t, j) => { t.classList.toggle('on', j === i); t.setAttribute('aria-selected', j === i); });
+  panels.forEach((p, j) => { p.hidden = j !== i; });
+  moveIndicator(false);
+  if (i === 5) { const b = $('msgs'); b.scrollTop = b.scrollHeight; }
+}
+tabs.forEach((t, i) => t.addEventListener('click', () => select(i)));
+window.addEventListener('resize', () => moveIndicator(true));
+
+/* ===== الدردشة ===== */
+const nick = $('nick'), msgIn = $('msgIn');
+try { nick.value = localStorage.getItem('nick') || ''; } catch {}
+async function send() {
+  const text = msgIn.value.trim();
+  if (!text) return;
+  if (!db) { $('chatNote').hidden = false; return; }
+  const name = nick.value.trim() || 'زائر';
+  try { localStorage.setItem('nick', name); } catch {}
+  msgIn.value = '';
+  const ok = await guard(() => db.collection('chat').add({ uid: myId, name, text, ts: Date.now() }), $('chatNote'));
+  if (!ok) msgIn.value = text; else $('chatNote').hidden = true;
+}
+$('sendBtn').addEventListener('click', send);
+msgIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
+
+/* ===== غرفة المالك ===== */
+const secSel = $('secSel'), secTitle = $('secTitle'), secBody = $('secBody');
+function fillSelect(keep) {
+  secSel.replaceChildren(...IDS.map((id) => { const o = document.createElement('option'); o.value = id; o.textContent = getSec(id).t; return o; }));
+  secSel.value = keep || IDS[0];
+  loadFields();
+}
+function loadFields() { const s = getSec(secSel.value); secTitle.value = s.t; secBody.value = s.b; }
+function updateMaint() {
+  $('maintStatus').textContent = settings.maint ? 'الصيانة: تعمل (الزوار يشوفون شاشة الصيانة)' : 'الصيانة: متوقفة (الموقع مفتوح للجميع)';
+}
+function flash(btn, txt) {
+  const old = btn.dataset.t || (btn.dataset.t = btn.textContent);
+  btn.textContent = txt; setTimeout(() => { btn.textContent = old; }, 1500);
+}
+secSel.addEventListener('change', loadFields);
+$('saveBtn').addEventListener('click', async () => {
+  if (!db) return;
+  const id = secSel.value, data = { ...shared };
+  data[id] = { t: secTitle.value.trim() || DEFAULTS[id].t, b: secBody.value };
+  if (await guard(() => db.doc('site/content').set(data))) flash($('saveBtn'), 'تم الحفظ ✓');
+});
+$('resetBtn').addEventListener('click', async () => {
+  if (!db) return;
+  const id = secSel.value, data = { ...shared }; delete data[id];
+  if (await guard(() => db.doc('site/content').set(data))) { loadFields(); flash($('resetBtn'), 'تم الاسترجاع ✓'); }
+});
+$('maintBtn').addEventListener('click', () => { if (db) guard(() => db.doc('site/settings').set({ maint: !settings.maint })); });
+$('chAdd').addEventListener('click', async () => {
+  if (!db) return;
+  const name = $('chName').value.trim(), url = $('chUrl').value.trim();
+  if (!name) { $('ownerNote').textContent = 'اكتب اسم القناة'; return; }
+  if (url && !safeUrl(url)) { $('ownerNote').textContent = 'الرابط لازم يبدأ بـ https://'; return; }
+  if (await guard(() => db.collection('channels').add({ name, url, desc: $('chDesc').value.trim(), ts: Date.now() }))) {
+    $('chName').value = $('chUrl').value = $('chDesc').value = ''; $('ownerNote').textContent = ''; flash($('chAdd'), 'تمت الإضافة ✓');
+  }
+});
+
+function setOwnerMode(on) {
+  tabs[OWNER_TAB].hidden = !on;
+  nav.style.gridTemplateColumns = 'repeat(' + (on ? 8 : 7) + ',1fr)';
+  $('badge').textContent = on ? 'مالك الموقع' : '';
+  if (on) {
+    fillSelect(secSel.value || undefined); updateMaint();
+    $('ownerNote').textContent = verified ? '' : 'تنبيه: حسابك على Claude مو مسجّل كمالك لهذي الصفحة، فالحفظ والإضافة ما راح ينجحون. افتح الرابط من حساب Claude اللي نشر الصفحة.';
+  }
+  else if (current === OWNER_TAB) select(0);
+  requestAnimationFrame(() => moveIndicator(true));
+}
+
+function openApp() {
+  card.hidden = true; app.hidden = false;
+  render(); renderChannels(); renderChat();
+  setOwnerMode(isOwner);
+}
+
+function startLoading(done) {
+  if (loader.classList.contains('show')) return;
+  loader.classList.add('show');
+  const t0 = Date.now();
+  const timer = setInterval(() => {
+    const p = Math.min(100, Math.round((Date.now() - t0) / DURATION * 100));
+    pct.textContent = p + '%';
+    if (p >= 100) { clearInterval(timer); loader.classList.remove('show'); pct.textContent = '0%'; done(); }
+  }, 100);
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function showError(msg) { err.textContent = msg; err.hidden = false; }
+
+/* إظهار غرفة المالك عند إدخال إيميل المالك */
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const emailOk = EMAIL_RE.test(email.value.trim());
+  const pwOk = pw.value.length > 4;
+
+  email.classList.toggle('bad', !emailOk);
+  pw.classList.toggle('bad', !pwOk);
+
+  if (!emailOk) {
+    showError('اكتب إيميل صحيح مثل name@domain.com');
+    email.focus();
+    return;
+  }
+
+  if (!pwOk) {
+    showError('كلمة المرور لازم تكون أكثر من 4 أحرف');
+    pw.focus();
+    return;
+  }
+
+  err.hidden = true;
+
+  const enteredEmail = email.value.trim().toLowerCase();
+
+  if (enteredEmail === OWNER_EMAIL.toLowerCase()) {
+    isOwner = true;
+  }
+
+  if (settings.maint && !isOwner) {
+    maint.hidden = false;
+    return;
+  }
+
+  startLoading(openApp);
+});
+
+email.addEventListener('input', () => email.classList.remove('bad'));
+pw.addEventListener('input', () => pw.classList.remove('bad'));
+
+$('maintBack').addEventListener('click', () => { maint.hidden = true; });
+$('back').addEventListener('click', () => { app.hidden = true; card.hidden = false; select(0); });
+</script>
+</body>
+</html
